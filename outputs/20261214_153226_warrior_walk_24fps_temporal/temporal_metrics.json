@@ -1,0 +1,29 @@
+{
+  "sequence_dir": "C:\\Github Repos\\Image\\assets\\animations\\warrior_walk_24fps",
+  "frame_count": 12,
+  "resolution": [
+    512,
+    512
+  ],
+  "raw_sequence_vram_bytes": 12582912,
+  "dirty_rect_total_bytes": 9944144,
+  "dirty_rect_ratio": 1.265,
+  "atlas_count": 3,
+  "atlas_total_bytes": 12582912,
+  "temporal_compressed_bytes": 109073,
+  "temporal_ratio": 115.362,
+  "encode_ms": 8674.016,
+  "decode_ms": 21.966,
+  "memory_breakdown": {
+    "total_bytes": 109073,
+    "components": {
+      "I-Frame (VQ)": 32776,
+      "Motion Vectors (11151 blks x 2B)": 22302,
+      "Block Flags (1-bit)": 1408,
+      "Intra Updates (113 blks, zlib)": 52575,
+      "Header": 12
+    },
+    "layout_summary": "12f: I-Frame + 11151 MV + 113 intra",
+    "formula": "32,776 (I) + 22,302 (MV) + 1,408 (flags) + 52,575 (intra) + 12 (hdr) = 109,073 B"
+  }
+}

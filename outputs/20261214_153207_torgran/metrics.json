@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-12-14T15:32:08",
+  "asset": {
+    "path": "C:\\Github Repos\\Image\\assets\\torgran.png",
+    "name": "torgran",
+    "width": 512,
+    "height": 512,
+    "original_mode": "RGBA",
+    "bit_depth_per_channel": 8,
+    "bits_per_pixel_rgba": 32,
+    "raw_vram_bytes": 1048576,
+    "disk_bytes": 215112,
+    "has_transparency": true
+  },
+  "results": [
+    {
+      "codec_name": "Raw RGBA Baseline",
+      "codec_slug": "raw",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 1048576,
+      "compression_ratio": 1.0,
+      "savings_pct": 0.0,
+      "psnr_db": "inf",
+      "ssim": 1.0,
+      "encode_ms": 0.24,
+      "decode_ms": 0.235,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 1048576,
+        "components": {
+          "RGBA Pixel Buffer": 1048576
+        },
+        "layout_summary": "Flat 512x512x4B uint8 RGBA",
+        "formula": "512 * 512 * 4 = 1,048,576 B"
+      },
+      "tradeoffs": "Zero quality loss and instantaneous encode/decode, but consumes the maximum possible VRAM (4 bytes per pixel) with no spatial or palette reuse.",
+      "best_for": "Reference quality ceiling, tiny UI icons (<64x64), or render targets requiring frequent per-pixel CPU/GPU read-modify-write access."
+    },
+    {
+      "codec_name": "VQ Codebook (4x4, K=256)",
+      "codec_slug": "vq",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 32776,
+      "compression_ratio": 31.992,
+      "savings_pct": 96.87,
+      "psnr_db": 25.269,
+      "ssim": 0.86972,
+      "encode_ms": 246.983,
+      "decode_ms": 0.926,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 32776,
+        "components": {
+          "Codebook RGB": 12288,
+          "Codebook Alpha": 4096,
+          "Index Map (8-bit)": 16384,
+          "Header": 8
+        },
+        "layout_summary": "CB 256x(4x4 RGBA) + 128x128x1B idx",
+        "formula": "256*4*4*3 (RGB CB) + 256*4*4*1 (Alpha CB) + 128*128*1 (idx) + 8 (hdr) = 32,776 B"
+      },
+      "tradeoffs": "Achieves very high VRAM compression ratios (often 16x-32x) with O(1) table-lookup decoding suitable for GPU shaders. Can introduce faint block seams or palette banding on unique, high-frequency gradients.",
+      "best_for": "Stylized 2D character sprites, tilemaps, cel-shaded artwork, and texture atlases with repeating color palettes or armor motifs."
+    },
+    {
+      "codec_name": "Delta-MUX (4x4, 2-bit)",
+      "codec_slug": "delta_mux",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 393226,
+      "compression_ratio": 2.667,
+      "savings_pct": 62.5,
+      "psnr_db": 28.09,
+      "ssim": 0.94066,
+      "encode_ms": 25.419,
+      "decode_ms": 10.004,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 393226,
+        "components": {
+          "Anchor Layer (RGBA)": 65536,
+          "Coarse 2x2 Deltas (2-bit)": 65536,
+          "Fine Leaf Deltas (2-bit)": 262144,
+          "Header": 10
+        },
+        "layout_summary": "Anchor 128x128x4B + 2-bit packed deltas",
+        "formula": "65,536 (anchor) + 65,536 (coarse) + 262,144 (fine) + 10 (hdr) = 393,226 B"
+      },
+      "tradeoffs": "Extremely fast, deterministic encode/decode with zero iterative training and very smooth tonal fidelity on painterly gradients. Lower compression ratio than VQ/MSDF when high delta precision (4-bit) is selected, and visible step clipping across sharp high-contrast edges at 2-bit.",
+      "best_for": "Painterly character portraits, soft ambient VFX gradients, and dynamic runtime textures needing ultra-low encode latency without clustering."
+    },
+    {
+      "codec_name": "MSDF Edge (1/8x grid)",
+      "codec_slug": "msdf",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 16392,
+      "compression_ratio": 63.969,
+      "savings_pct": 98.44,
+      "psnr_db": 23.306,
+      "ssim": 0.79853,
+      "encode_ms": 29.849,
+      "decode_ms": 8.531,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 16392,
+        "components": {
+          "SDF Distance Grid (int8)": 4096,
+          "Low-Res RGB Grid": 12288,
+          "Header": 8
+        },
+        "layout_summary": "SDF 64x64x1B + RGB 64x64x3B",
+        "formula": "64*64*1 (SDF) + 64*64*3 (RGB) + 8 (hdr) = 16,392 B"
+      },
+      "tradeoffs": "Extreme memory savings (often 40x-64x smaller) with resolution-independent, razor-sharp outer silhouettes and UI edges. Heavily blurs or discards fine interior texture details (armor engravings, face features, brushwork).",
+      "best_for": "Vector-like UI icons, glyphs, skill badges, crisp logos, hit-mask silhouettes, and stylized flat-shaded props viewed at variable zoom levels."
+    },
+    {
+      "codec_name": "DCT-II 8x8 (q=75)",
+      "codec_slug": "dct",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 88849,
+      "compression_ratio": 11.802,
+      "savings_pct": 91.53,
+      "psnr_db": 33.68,
+      "ssim": 0.9206,
+      "encode_ms": 36.517,
+      "decode_ms": 10.827,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 88849,
+        "components": {
+          "Y Luma (8x8 RLE)": 73533,
+          "Cb Chroma 4:2:0 (RLE)": 5788,
+          "Cr Chroma 4:2:0 (RLE)": 5804,
+          "Alpha Plane (zlib)": 3712,
+          "Header": 12
+        },
+        "layout_summary": "YCbCr 4:2:0 DCT q=75 + zlib alpha",
+        "formula": "73,533 (Y) + 5,788 (Cb) + 5,804 (Cr) + 3,712 (A) + 12 (hdr) = 88,849 B"
+      },
+      "tradeoffs": "Strong frequency-domain compression with smooth perceptual degradation and fast transform math. Like WebP/JPEG, requires CPU decompression before GPU sampling and can exhibit subtle ringing around ultra-sharp sprite edges at low quality settings.",
+      "best_for": "High-resolution painted portraits, detailed environment backdrops, and gradient-heavy VFX sheets stored in streaming asset bundles."
+    },
+    {
+      "codec_name": "KTX2 (BC7)",
+      "codec_slug": "ktx2",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 262224,
+      "compression_ratio": 3.999,
+      "savings_pct": 74.99,
+      "psnr_db": 40.138,
+      "ssim": 0.99606,
+      "encode_ms": 43.153,
+      "decode_ms": 0.26,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 262224,
+        "components": {
+          "BC7 Blocks (128x128x16B)": 262144,
+          "KTX2 Container Header": 80
+        },
+        "layout_summary": "BC7 8.00 bpp (simulated)",
+        "formula": "128*128*16 (BC7 128-bit blocks) + 80 (KTX2 hdr) = 262,224 B"
+      },
+      "tradeoffs": "Zero CPU decode overhead on modern GPUs because hardware texture units sample BC7/ASTC blocks directly in silicon. Fixed block footprints mean compression ratio is locked by format (4:1 for BC7/ASTC 4x4 up to 36:1 for ASTC 12x12) regardless of image simplicity.",
+      "best_for": "Production runtime character sprites, UI atlases, PBR textures, and shipped desktop/mobile game builds targeting direct GPU texture sampling."
+    },
+    {
+      "codec_name": "WebP (q=80)",
+      "codec_slug": "webp",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 24776,
+      "compression_ratio": 42.322,
+      "savings_pct": 97.64,
+      "psnr_db": 22.061,
+      "ssim": 0.88691,
+      "encode_ms": 39.04,
+      "decode_ms": 6.142,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 24776,
+        "components": {
+          "WebP Bitstream (q=80)": 24776
+        },
+        "layout_summary": "Compressed WebP stream (q=80)",
+        "formula": "len(webp_bytes[q=80]) = 24,776 B"
+      },
+      "tradeoffs": "Excellent compression ratio and strong visual quality for storage and network streaming, but requires full CPU/entropy decoding into raw RGBA before the GPU can sample it as a texture.",
+      "best_for": "Asset distribution, patch downloads, web builds, and cold storage on disk where decode happens once during level loading."
+    },
+    {
+      "codec_name": "PNG (Lossless)",
+      "codec_slug": "png",
+      "raw_vram_bytes": 1048576,
+      "compressed_bytes": 222859,
+      "compression_ratio": 4.705,
+      "savings_pct": 78.75,
+      "psnr_db": "inf",
+      "ssim": 1.0,
+      "encode_ms": 51.035,
+      "decode_ms": 3.66,
+      "iterations": 10,
+      "memory_breakdown": {
+        "total_bytes": 222859,
+        "components": {
+          "PNG DEFLATE Stream": 222859
+        },
+        "layout_summary": "Lossless PNG stream (lvl=6)",
+        "formula": "len(png_bytes[lvl=6]) = 222,859 B"
+      },
+      "tradeoffs": "Perfect bit-exact reconstruction, but still expands to full 32-bit RGBA in GPU VRAM once decoded and is typically larger than perceptual WebP.",
+      "best_for": "Source art archives, UI elements requiring bit-exact alpha/color, and build-pipeline intermediates before GPU texture cooking."
+    }
+  ]
+}

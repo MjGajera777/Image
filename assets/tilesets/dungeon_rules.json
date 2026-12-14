@@ -1,0 +1,16 @@
+{
+  "tiles": [
+    {"name": "floor", "weight": 4.0, "color": [86, 92, 104, 255]},
+    {"name": "wall", "weight": 2.0, "color": [42, 46, 56, 255]},
+    {"name": "corridor", "weight": 3.0, "color": [116, 112, 98, 255]},
+    {"name": "torch_floor", "weight": 1.0, "color": [224, 152, 62, 255]},
+    {"name": "water", "weight": 1.5, "color": [48, 114, 168, 255]}
+  ],
+  "adjacency": {
+    "floor": ["floor", "wall", "corridor", "torch_floor", "water"],
+    "wall": ["wall", "floor", "corridor"],
+    "corridor": ["corridor", "floor", "wall", "torch_floor"],
+    "torch_floor": ["floor", "corridor"],
+    "water": ["water", "floor"]
+  }
+}

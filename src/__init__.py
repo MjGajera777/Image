@@ -1,0 +1,1 @@
+"""Ultimate-Sprite-Compressor package."""

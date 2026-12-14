@@ -1,0 +1,123 @@
+{
+  "skeleton": {
+    "root": "torso",
+    "source_size": [
+      1728,
+      2304
+    ],
+    "bones": {
+      "torso": {
+        "pivot": [
+          0.5,
+          0.45
+        ],
+        "parent": null,
+        "offset": [
+          480,
+          687
+        ],
+        "size": [
+          768,
+          884
+        ],
+        "sprite": "torso.png"
+      },
+      "head": {
+        "pivot": [
+          0.5,
+          0.28
+        ],
+        "parent": "torso",
+        "offset": [
+          514,
+          88
+        ],
+        "size": [
+          700,
+          699
+        ],
+        "sprite": "head.png"
+      },
+      "upper_arm_l": {
+        "pivot": [
+          0.28,
+          0.36
+        ],
+        "parent": "torso",
+        "offset": [
+          134,
+          687
+        ],
+        "size": [
+          423,
+          515
+        ],
+        "sprite": "upper_arm_l.png"
+      },
+      "lower_arm_l": {
+        "pivot": [
+          0.22,
+          0.52
+        ],
+        "parent": "upper_arm_l",
+        "offset": [
+          31,
+          1102
+        ],
+        "size": [
+          526,
+          515
+        ],
+        "sprite": "lower_arm_l.png"
+      },
+      "upper_arm_r": {
+        "pivot": [
+          0.72,
+          0.36
+        ],
+        "parent": "torso",
+        "offset": [
+          1171,
+          687
+        ],
+        "size": [
+          354,
+          515
+        ],
+        "sprite": "upper_arm_r.png"
+      },
+      "weapon": {
+        "pivot": [
+          0.78,
+          0.42
+        ],
+        "parent": "upper_arm_r",
+        "offset": [
+          1240,
+          134
+        ],
+        "size": [
+          475,
+          1160
+        ],
+        "sprite": "weapon.png"
+      },
+      "legs": {
+        "pivot": [
+          0.5,
+          0.66
+        ],
+        "parent": "torso",
+        "offset": [
+          411,
+          1471
+        ],
+        "size": [
+          906,
+          791
+        ],
+        "sprite": "legs.png"
+      }
+    }
+  }
+}
